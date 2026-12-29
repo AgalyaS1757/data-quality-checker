@@ -2,23 +2,28 @@
 
 Finds common data problems in a table, explains them using an LLM and exports a flagged file.
 
+# Expense Tracker
+
+Reads receipt images with OCR, extracts details using an LLM and charts monthly spending.
+
 ## Features
-- Counts duplicate rows and missing values
-- Finds invalid or negative amounts and invalid dates
-- Explains the results in simple English
-- Removes exact duplicates and flags other problems
-- Downloads the result as a CSV
+- Reads JPG and PNG receipts
+- Extracts shop, date and total
+- Flags incomplete results for manual checking
+- Saves expenses to a CSV
+- Shows a monthly spending chart
 
 ## Tech
-Python, Pandas, Google Colab AI
+Python, Tesseract OCR, Pandas, Matplotlib, Google Colab AI
 
 ## How to run
-1. Open `data_quality_checker.ipynb` in Google Colab
+1. Open `expense_tracker.ipynb` in Google Colab
 2. Run the cells in order
-3. Review the report and download `cleaned_data.csv`
+3. Upload receipt images
+4. Check the results against the receipts
 
 ## Limitations
-- Amount and date checks need columns named `amount` and `date`
-- Dates must be in YYYY-MM-DD format
-- Column names and summary counts are sent to the LLM
-- Check the LLM explanation against the report
+- OCR and the LLM can make mistakes
+- Receipts with the same shop, date and total are merged
+- Receipt text is sent to an AI model
+- The CSV is lost when the Colab runtime is deleted, so download it
